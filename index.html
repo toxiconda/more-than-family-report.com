@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>MORE THAN FAMILY REPORT 🇮🇩</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #000;
+    color: #fff;
+    min-height: 100vh;
+    padding: 25px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+#matrix {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: .65;
+    pointer-events: none;
+}
+
+/* CINEMATIC INTRO */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 1.3s ease, visibility 1.3s ease;
+    overflow: hidden;
+}
+
+.intro.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(
+        transparent,
+        #ffdf0020,
+        transparent,
+        #ffdf0040,
+        transparent
+    );
+    animation: introRotate 7s linear infinite;
+}
+
+@keyframes introRotate {
+    to { transform: rotate(360deg); }
+}
+
+.intro-content {
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    z-index: 2;
+}
+
+.intro-flag {
+    font-size: 70px;
+    display: block;
+    margin-bottom: 25px;
+    opacity: 0;
+    animation: flagEnter 1.4s cubic-bezier(.2,1.5,.5,1) .3s forwards,
+               flagFloat 2s ease-in-out 1.8s infinite;
+}
+
+@keyframes flagEnter {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-180deg);
+        filter: blur(15px);
+    }
+    70% {
+        transform: scale(1.3) rotate(15deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes flagFloat {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+.intro-title {
+    font-size: clamp(25px, 7vw, 38px);
+    color: #ffdf00;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px #ffdf00,
+                 0 0 30px #ffdf00;
+    opacity: 0;
+    animation: titleEnter 1.5s ease 1s forwards,
+               titleGlow 1.5s ease-in-out 2.5s infinite alternate;
+}
+
+@keyframes titleEnter {
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(.8);
+        filter: blur(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 0 0 10px #ffdf00;
+    }
+    to {
+        text-shadow: 0 0 25px #ffdf00,
+                     0 0 55px #ffdf00;
+    }
+}
+
+.intro-subtitle {
+    margin-top: 14px;
+    color: white;
+    font-size: 12px;
+    letter-spacing: 6px;
+    opacity: 0;
+    animation: fadeText 1s ease 1.8s forwards;
+}
+
+/* DEMON NAME ANIMATION */
+
+.intro-dev {
+    margin-top: 65px;
+    opacity: 0;
+    animation: devEnter 1.3s ease 2.2s forwards;
+}
+
+@keyframes devEnter {
+    0% {
+        opacity: 0;
+        transform: scale(.3) rotate(-15deg);
+        filter: blur(15px);
+    }
+    70% {
+        transform: scale(1.2) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+        filter: blur(0);
+    }
+}
+
+.intro-dev small {
+    display: block;
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.intro-dev strong {
+    display: inline-block;
+    color: #ffdf00;
+    font-size: clamp(19px, 5vw, 27px);
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px #ffdf00;
+    animation: demonShake .35s infinite,
+               demonLight .8s infinite alternate,
+               demonJump 1.1s infinite;
+    transform-origin: center;
+}
+
+@keyframes demonShake {
+    0%,100% { translate: 0 0; rotate: 0deg; }
+    20% { translate: -4px 2px; rotate: -2deg; }
+    40% { translate: 4px -2px; rotate: 2deg; }
+    60% { translate: -3px -1px; rotate: -1deg; }
+    80% { translate: 3px 1px; rotate: 1deg; }
+}
+
+@keyframes demonLight {
+    from {
+        color: #ffdf00;
+        text-shadow: 0 0 8px #ffdf00;
+        filter: brightness(1);
+    }
+    to {
+        color: #fff;
+        text-shadow: 0 0 15px #ffdf00,
+                     0 0 35px #ffdf00,
+                     0 0 55px orange;
+        filter: brightness(1.8);
+    }
+}
+
+@keyframes demonJump {
+    0%,100% { scale: 1; }
+    50% { scale: 1.12; }
+}
+
+.loading-line {
+    width: 200px;
+    height: 4px;
+    margin: 45px auto 0;
+    background: #222;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.loading-line::after {
+    content: "";
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #ffdf00;
+    box-shadow: 0 0 20px #ffdf00;
+    animation: loading 7.5s linear forwards;
+}
+
+@keyframes loading {
+    to { width: 100%; }
+}
+
+@keyframes fadeText {
+    to { opacity: 1; }
+}
+
+/* MAIN WEBSITE */
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
+    opacity: 0;
+    transform: translateY(30px) scale(.95);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.container.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 18px;
+    border: 2px solid #ffdf00;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    background: #080808;
+    box-shadow: 0 0 20px #ffdf00,
+                inset 0 0 15px #ffdf0030;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 10px #ffdf00;
+    }
+    50% {
+        box-shadow: 0 0 35px #ffdf00;
+    }
+}
+
+h1 {
+    font-size: 25px;
+    letter-spacing: 2px;
+    color: #ffdf00;
+    text-shadow: 0 0 12px #ffdf00;
+    animation: nameGlow 3s infinite;
+}
+
+@keyframes nameGlow {
+    0%, 100% {
+        text-shadow: 0 0 5px #ffdf00;
+    }
+    50% {
+        text-shadow: 0 0 20px #ffdf00,
+                     0 0 35px #ffdf00;
+    }
+}
+
+.subtitle {
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-top: 10px;
+}
+
+.panel {
+    background: rgba(0, 0, 0, .94);
+    border: 1px solid #ffdf00;
+    border-radius: 20px;
+    padding: 28px 23px;
+    box-shadow: 0 0 20px #ffdf0025;
+    animation: appear .7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    text-align: center;
+    color: #ffdf00;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+.description {
+    text-align: center;
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    color: #ffdf00;
+    font-size: 13px;
+    margin-bottom: 9px;
+    letter-spacing: 1px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #777;
+    border-radius: 10px;
+    background: #080808;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: .3s;
+}
+
+input:focus, textarea:focus {
+    border-color: #ffdf00;
+    box-shadow: 0 0 14px #ffdf0060;
+}
+
+button, .btn-kirim {
+    width: 100%;
+    display: block;
+    padding: 15px;
+    border: 1px solid #ffdf00;
+    border-radius: 10px;
+    background: #ffdf00;
+    color: #000;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover, .btn-kirim:hover {
+    background: #fff;
+    box-shadow: 0 0 25px #ffdf00;
+    transform: translateY(-3px);
+}
+
+.error-msg {
+    display: none;
+    color: #ff4545;
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.content-section {
+    display: none;
+}
+
+.report-info {
+    background: #111;
+    border-left: 3px solid #ffdf00;
+    padding: 15px;
+    border-radius: 8px;
+    color: #ddd;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+textarea {
+    height: 170px;
+    resize: vertical;
+}
+
+.powered {
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+    margin-top: 22px;
+    letter-spacing: 2px;
+}
+
+.footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 10px;
+    margin-top: 25px;
+    letter-spacing: 2px;
+}
+
+/* DEVELOPER SIGNATURE */
+
+.developer-signature {
+    margin: 18px auto 0;
+    padding: 10px 16px;
+    width: fit-content;
+    max-width: 100%;
+    text-align: center;
+    border-top: 1px solid #ffdf0040;
+}
+
+.developer-signature small {
+    display: block;
+    font-size: 9px;
+    color: #999;
+    letter-spacing: 3px;
+    margin-bottom: 7px;
+}
+
+.developer-signature strong {
+    display: inline-block;
+    color: #ffdf00;
+    font-size: 14px;
+    letter-spacing: 2px;
+    animation: demonShake .6s infinite,
+               demonLight 1s infinite alternate;
+}
+
+.status {
+    text-align: center;
+    color: #ffdf00;
+    font-size: 11px;
+    margin-bottom: 18px;
+}
+
+.status span {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<!-- CINEMATIC INTRO -->
+
+<div class="intro" id="intro">
+    <div class="intro-content">
+
+        <span class="intro-flag">🇮🇩</span>
+
+        <h1 class="intro-title">
+            MORE THAN FAMILY
+        </h1>
+
+        <div class="intro-subtitle">
+            REPORT CENTER
+        </div>
+
+        <div class="intro-dev">
+            <small>DESIGNED & DEVELOPED BY</small>
+            <strong>⚡ DEMON Z-FANTOM 🤡</strong>
+        </div>
+
+        <div class="loading-line"></div>
+    </div>
+</div>
+
+<!-- MAIN CONTAINER -->
+
+<div class="container" id="mainContainer">
+
+    <div class="header">
+        <div class="logo">🇮🇩</div>
+        <h1>MORE THAN FAMILY</h1>
+        <div class="subtitle">REPORT CENTER</div>
+    </div>
+
+    <!-- LOGIN SECTION -->
+
+    <div class="panel" id="loginSection">
+
+        <div class="status">
+            <span>●</span> SYSTEM ONLINE
+        </div>
+
+        <h2>ACCESS TERMINAL</h2>
+
+        <p class="description">
+            Welcome to MORE THAN FAMILY REPORT.
+            Authorized access only.
+        </p>
+
+        <div class="error-msg" id="errorMsg">
+            ACCESS DENIED — INCORRECT LOGIN!
+        </div>
+
+        <label for="username">USERNAME</label>
+        <input type="text" id="username"
+               placeholder="Enter username">
+
+        <label for="password">PASSWORD</label>
+        <input type="password" id="password"
+               placeholder="Enter password">
+
+        <button type="button" onclick="checkLogin()">
+            LOGIN SYSTEM →
+        </button>
+
+        <div class="powered">
+            POWERED BY MORE THAN FAMILY
+        </div>
+
+    </div>
+
+    <!-- REPORT SECTION -->
+
+    <div class="panel content-section" id="contentSection">
+
+        <div class="status">
+            <span>●</span> ACCESS GRANTED
+        </div>
+
+        <h2>WhatsApp BAN rapport🚫</h2>
+
+        <p class="description">
+            DIGITAL REPORTING TERMINAL
+        </p>
+
+        <div class="report-info">
+            🛡️ Submit accurate information about genuine
+            violations, harassment or safety concerns.
+            Verify your information before sending.
+        </div>
+
+        <form id="emailForm">
+
+            <label for="reportMessage">REPORT DETAILS</label>
+
+            <textarea
+                name="pesan"
+                id="reportMessage"
+                placeholder="Écrivez votre rapport ici..."
+                required
+            ></textarea>
+
+            <a id="linkKirim" class="btn-kirim" href="#">
+                ENVOIYER 🎯
+            </a>
+
+        </form>
+
+        <div class="powered">
+            MORE THAN FAMILY SECURITY SYSTEM
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        © 2026 MORE THAN FAMILY
+
+        <br><br>
+
+        MATRIX DIGITAL ENVIRONMENT
+
+        <div class="developer-signature">
+            <small>DESIGNED & DEVELOPED BY</small>
+            <strong>⚡ DEMON Z-FANTOM 🤡</strong>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* INTRO ANIMATION - 8 SECONDS */
+
+window.addEventListener('load', function() {
+
+    const intro = document.getElementById('intro');
+    const main = document.getElementById('mainContainer');
+
+    setTimeout(function() {
+        intro.classList.add('hide');
+        main.classList.add('show');
+    }, 8000);
+
+});
+
+/* LOGIN SYSTEM */
+
+function checkLogin() {
+
+    const username =
+    document.getElementById('username').value;
+
+    const password =
+    document.getElementById('password').value;
+
+    if (
+        username === 'LORDAZIZ' &&
+        password === 'LORDAZIZ123'
+    ) {
+
+        document.getElementById('loginSection')
+        .style.display = 'none';
+
+        document.getElementById('contentSection')
+        .style.display = 'block';
+
+        document.getElementById('errorMsg')
+        .style.display = 'none';
+
+    } else {
+
+        document.getElementById('errorMsg')
+        .style.display = 'block';
+
+    }
+}
+
+/* ORIGINAL RECIPIENT LIST - PRESERVED EXACTLY */
+
+const recipients =
+'support@whatsapp.com, android@support.whatsapp.com, iphone@support.whatsapp.com, webclient@support.whatsapp.com, business-support@whatsapp.com, smb_web@whatsapp.com, enterprise@whatsapp.com, accessibility@whatsapp.com, privacy@whatsapp.com, report@cybertip.org, hotline@inhope.org, report@childhelplineinternational.org, abuse@interpol.int,support@whatsapp.com, android@support.whatsapp.com, iphone@support.whatsapp.com, webclient@support.whatsapp.com, business-support@whatsapp.com, smb_web@whatsapp.com, enterprise@whatsapp.com, accessibility@whatsapp.com, privacy@whatsapp.com, support@instagram.com, privacy@instagram.com, abuse@fb.com, records@fb.com, press@meta.com';
+
+/* ORIGINAL SUBJECT - PRESERVED */
+
+const subjectText =
+'URGENT – Signalement d’exploitation et harcèlement de mineur sur WhatsApp';
+
+const textarea =
+document.getElementById('reportMessage');
+
+const linkKirim =
+document.getElementById('linkKirim');
+
+/* EMAIL DRAFT */
+
+function updateEmail() {
+
+    const subject = encodeURIComponent(subjectText);
+    const message = encodeURIComponent(textarea.value);
+
+    const mailto =
+        'mailto:' + recipients +
+        '?subject=' + subject +
+        '&body=' + message;
+
+    linkKirim.setAttribute('href', mailto);
+}
+
+textarea.addEventListener('input', updateEmail);
+
+linkKirim.addEventListener('click', function(event) {
+
+    updateEmail();
+
+    if (!textarea.value.trim()) {
+        event.preventDefault();
+        alert('Veuillez écrire votre rapport avant de continuer.');
+    }
+
+});
+
+updateEmail();
+
+/* ENTER KEY LOGIN */
+
+document.getElementById('password')
+.addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+        checkLogin();
+    }
+});
+
+/* MATRIX ANIMATION */
+
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+
+const characters =
+'アカサタナハマヤラワ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+let fontSize = 15;
+let columns;
+let drops = [];
+
+function resizeMatrix() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    columns = Math.floor(canvas.width / fontSize);
+    drops = [];
+
+    for (let i = 0; i < columns; i++) {
+        drops[i] = Math.random() *
+        (canvas.height / fontSize);
+    }
+}
+
+function drawMatrix() {
+
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.10)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.font = fontSize + 'px monospace';
+
+    for (let i = 0; i < drops.length; i++) {
+
+        const char = characters.charAt(
+            Math.floor(Math.random() * characters.length)
+        );
+
+        ctx.fillStyle =
+        Math.random() > 0.95 ? '#ffffff' : '#ffdf00';
+
+        ctx.fillText(
+            char,
+            i * fontSize,
+            drops[i] * fontSize
+        );
+
+        if (
+            drops[i] * fontSize > canvas.height &&
+            Math.random() > 0.975
+        ) {
+            drops[i] = 0;
+        }
+
+        drops[i]++;
+    }
+}
+
+resizeMatrix();
+window.addEventListener('resize', resizeMatrix);
+setInterval(drawMatrix, 45);
+
+</script>
+
+</body>
+</html>
